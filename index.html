@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="WealthCompass – An intelligent FinTech platform that converts monetary value into time units, helping you redefine spending habits and make smarter investment decisions.">
+    <title>WealthCompass | Smart Wealth Compass</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-effects" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar" role="banner">
+        <a href="index.html" class="logo" aria-label="WealthCompass Home">
+            <div class="logo-icon">🧭</div>
+            <span>WealthCompass</span>
+        </a>
+        <nav class="nav-links" role="navigation" aria-label="Main navigation">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#calculator" class="nav-link">Calculator</a>
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+        </nav>
+        <a href="login.html" id="authBtn" class="btn btn-outline" aria-label="Log in to your account">Log In</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#calculator" class="mobile-nav-link">Calculator</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="login.html" class="mobile-nav-link btn-mobile">Log In</a>
+    </div>
+
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Smart Financial Intelligence
+            </div>
+            <h1 id="hero-heading" class="hero-title">
+                Measure Wealth in
+                <span class="gradient-text typed-text" id="typedText">Time</span><span class="cursor">|</span>
+                <br>Not Just Money
+            </h1>
+            <p class="hero-subtitle">
+                Convert any product's price into the actual hours of your life it costs.
+                Discover the true value of your money before you spend it.
+            </p>
+            <div class="hero-cta">
+                <a href="#calculator" class="btn btn-primary btn-lg">
+                    <span>Start Analyzing</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+            </div>
+
+            <!-- Hero Stats -->
+            <div class="hero-stats" aria-label="Platform statistics">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="94">0</div>
+                    <div class="stat-label">% smarter decisions</div>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-label">year investment forecast</div>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="3">0</div>
+                    <div class="stat-label">risk levels analyzed</div>
+                </div>
+            </div>
+
+            <!-- Floating mockup cards -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="floating-card card-time">
+                    <div class="fc-icon">⏱️</div>
+                    <div class="fc-content">
+                        <div class="fc-label">True Cost</div>
+                        <div class="fc-value">47.5 <span>Hours</span></div>
+                    </div>
+                </div>
+                <div class="floating-card card-risk">
+                    <div class="fc-icon">📊</div>
+                    <div class="fc-content">
+                        <div class="fc-label">Risk Level</div>
+                        <div class="fc-value risk-safe-text">Safe ✓</div>
+                    </div>
+                </div>
+                <div class="floating-card card-invest">
+                    <div class="fc-icon">📈</div>
+                    <div class="fc-content">
+                        <div class="fc-label">10Y Growth</div>
+                        <div class="fc-value">$21,589</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features" aria-labelledby="features-heading">
+            <div class="section-badge">Core Features</div>
+            <h2 id="features-heading" class="section-title">Everything You Need to <span class="gradient-text">Spend
+                    Wisely</span></h2>
+            <p class="section-subtitle">Four powerful tools that transform how you understand the true cost of a
+                purchase.</p>
+
+            <div class="features-grid">
+                <div class="feature-card" tabindex="0">
+                    <div class="feature-icon-wrap" style="--icon-color: #58a6ff;">
+                        <span class="feature-icon">⏰</span>
+                    </div>
+                    <h3>Time Cost Calculator</h3>
+                    <p>See exactly how many hours—or days—of your working life are required to afford any product.
+                        Reframe every price tag.</p>
+                    <div class="feature-tag">Time Value of Money</div>
+                </div>
+                <div class="feature-card" tabindex="0">
+                    <div class="feature-icon-wrap" style="--icon-color: #f85149;">
+                        <span class="feature-icon">🎯</span>
+                    </div>
+                    <h3>Risk Gauge</h3>
+                    <p>An interactive visual indicator instantly classifies purchases as Safe, Moderate, or High Risk
+                        relative to your income.</p>
+                    <div class="feature-tag">Smart Analysis</div>
+                </div>
+                <div class="feature-card" tabindex="0">
+                    <div class="feature-icon-wrap" style="--icon-color: #3fb950;">
+                        <span class="feature-icon">💰</span>
+                    </div>
+                    <h3>Opportunity Cost</h3>
+                    <p>Discover how much your money would grow over 10 years if invested instead of spent. The real cost
+                        is always higher.</p>
+                    <div class="feature-tag">TVM Formula</div>
+                </div>
+                <div class="feature-card" tabindex="0">
+                    <div class="feature-icon-wrap" style="--icon-color: #a371f7;">
+                        <span class="feature-icon">🤖</span>
+                    </div>
+                    <h3>AI Financial Advice</h3>
+                    <p>Receive personalized, persuasive recommendations tailored specifically to your financial profile
+                        and risk situation.</p>
+                    <div class="feature-tag">Behavioral Finance</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-heading">
+            <div class="section-badge">The Process</div>
+            <h2 id="how-heading" class="section-title">How <span class="gradient-text">WealthCompass</span> Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Enter Your Salary</h3>
+                    <p>Input your monthly net salary and your total working hours to establish your personal hourly
+                        value.</p>
+                </div>
+                <div class="step-arrow" aria-hidden="true">→</div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Add Product Price</h3>
+                    <p>Enter the price of any product you're considering purchasing, along with your expected investment
+                        return rate.</p>
+                </div>
+                <div class="step-arrow" aria-hidden="true">→</div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Get Your Analysis</h3>
+                    <p>Instantly receive your complete financial breakdown: time cost, risk level, opportunity cost, and
+                        AI-driven advice.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section" id="calculator" aria-labelledby="calc-heading">
+            <div class="section-badge">Live Analyzer</div>
+            <h2 id="calc-heading" class="section-title">Analyze Your <span class="gradient-text">Purchase</span></h2>
+
+            <div class="calculator-panel glass-panel">
+                <!-- Input Side -->
+                <div class="input-side">
+                    <h3 class="panel-title">Your Financial Profile</h3>
+
+                    <div class="input-group">
+                        <label for="salary">
+                            <span class="label-icon">💵</span>
+                            Monthly Net Salary ($)
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="salary" placeholder="e.g. 5000" min="1" autocomplete="off"
+                                aria-describedby="salary-hint">
+                            <span class="input-unit">USD</span>
+                        </div>
+                        <span id="salary-hint" class="input-hint">Your take-home pay after taxes</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hours">
+                            <span class="label-icon">🕐</span>
+                            Monthly Working Hours
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="hours" value="160" placeholder="e.g. 160" min="1"
+                                aria-describedby="hours-hint">
+                            <span class="input-unit">HRS</span>
+                        </div>
+                        <span id="hours-hint" class="input-hint">Standard is 160 hrs/month (40 hrs/week)</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="price">
+                            <span class="label-icon">🛒</span>
+                            Product Price ($)
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="price" placeholder="e.g. 1000" min="1" autocomplete="off"
+                                aria-describedby="price-hint">
+                            <span class="input-unit">USD</span>
+                        </div>
+                        <span id="price-hint" class="input-hint">The price of the item you want to buy</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="returnRate">
+                            <span class="label-icon">📈</span>
+                            Expected Annual Return (%)
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="returnRate" value="8" placeholder="e.g. 8" min="0.1" step="0.1"
+                                aria-describedby="rate-hint">
+                            <span class="input-unit">% /yr</span>
+                        </div>
+                        <span id="rate-hint" class="input-hint">S&P 500 avg. ~10%, bonds ~4-6%</span>
+                    </div>
+
+                    <button id="calculateBtn" class="btn btn-primary btn-full"
+                        aria-label="Analyze the impact of this purchase">
+                        <span id="btnText">Analyze Impact</span>
+                        <div class="btn-loader hidden" id="btnLoader" aria-hidden="true"></div>
+                        <svg id="btnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <!-- Hourly Rate Display -->
+                    <div class="hourly-display hidden" id="hourlyDisplay" aria-live="polite">
+                        <span class="hourly-label">Your hourly value:</span>
+                        <span class="hourly-value" id="hourlyValue">$0.00 / hr</span>
+                    </div>
+                </div>
+
+                <!-- Results Side -->
+                <div class="results-side" id="resultsSection">
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState" aria-label="Enter your details to see results">
+                        <div class="empty-icon">🧭</div>
+                        <h3>Ready to Analyze</h3>
+                        <p>Fill in your financial profile on the left and click <strong>Analyze Impact</strong> to see
+                            your complete spending breakdown.</p>
+                    </div>
+
+                    <!-- Results (hidden initially) -->
+                    <div class="results-grid hidden" id="resultsGrid" aria-live="polite" aria-label="Analysis results">
+
+                        <!-- Time Cost Card -->
+                        <div class="result-card card-highlight" role="region" aria-labelledby="timeCostLabel">
+                            <div class="result-card-header">
+                                <div class="result-icon">⏱️</div>
+                                <span id="timeCostLabel" class="result-label">True Cost in Time</span>
+                            </div>
+                            <div class="result-main-value" id="timeValue">--</div>
+                            <div class="result-sub-value" id="timeValueDays">--</div>
+                            <div class="result-progress-bar">
+                                <div class="result-progress-fill" id="timeCostBar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Risk Gauge Card -->
+                        <div class="result-card" role="region" aria-labelledby="riskLabel">
+                            <div class="result-card-header">
+                                <div class="result-icon">🎯</div>
+                                <span id="riskLabel" class="result-label">Budget Risk Level</span>
+                            </div>
+                            <div class="gauge-wrapper">
+                                <div class="gauge-arc" id="gaugeArc" aria-hidden="true">
+                                    <svg viewBox="0 0 200 110" class="gauge-svg">
+                                        <defs>
+                                            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" style="stop-color:#3fb950" />
+                                                <stop offset="50%" style="stop-color:#d29922" />
+                                                <stop offset="100%" style="stop-color:#f85149" />
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Background arc -->
+                                        <path d="M 10 100 A 90 90 0 0 1 190 100" fill="none"
+                                            stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round" />
+                                        <!-- Colored arc -->
+                                        <path d="M 10 100 A 90 90 0 0 1 190 100" fill="none"
+                                            stroke="url(#gaugeGradient)" stroke-width="14" stroke-linecap="round"
+                                            opacity="0.4" />
+                                        <!-- Needle -->
+                                        <line id="gaugeNeedle" x1="100" y1="100" x2="100" y2="20" stroke="white"
+                                            stroke-width="2.5" stroke-linecap="round"
+                                            transform="rotate(-90, 100, 100)" />
+                                        <circle cx="100" cy="100" r="5" fill="white" />
+                                    </svg>
+                                </div>
+                                <div class="gauge-labels-row" aria-hidden="true">
+                                    <span class="gauge-lbl safe">Safe</span>
+                                    <span class="gauge-lbl mod">Moderate</span>
+                                    <span class="gauge-lbl high">High</span>
+                                </div>
+                            </div>
+                            <div class="risk-status-text" id="riskStatus" aria-live="polite">--</div>
+                            <div class="risk-percent" id="riskPercent"></div>
+                        </div>
+
+                        <!-- Opportunity Cost Card -->
+                        <div class="result-card" role="region" aria-labelledby="oppLabel">
+                            <div class="result-card-header">
+                                <div class="result-icon">💰</div>
+                                <span id="oppLabel" class="result-label">10-Year Opportunity Cost</span>
+                            </div>
+                            <div class="result-main-value opp-color" id="oppValue">$0</div>
+                            <div class="result-sub-value">If invested at your expected return</div>
+                            <div class="opp-comparison" id="oppComparison"></div>
+                        </div>
+
+                        <!-- AI Advice Card (full width) -->
+                        <div class="result-card card-full ai-card" role="region" aria-labelledby="aiLabel">
+                            <div class="result-card-header">
+                                <div class="result-icon">🤖</div>
+                                <span id="aiLabel" class="result-label">AI Financial Advice</span>
+                                <div class="ai-badge">Personalized</div>
+                            </div>
+                            <p id="aiAdvice" class="ai-text">Analyzing...</p>
+                        </div>
+
+                        <!-- Growth Chart (full width) -->
+                        <div class="result-card card-full chart-card" role="region" aria-labelledby="chartLabel">
+                            <div class="result-card-header">
+                                <div class="result-icon">📈</div>
+                                <span id="chartLabel" class="result-label">Investment Growth Projection</span>
+                                <div class="chart-legend" aria-hidden="true">
+                                    <span class="legend-dot" style="background: #a371f7;"></span>
+                                    <span>10-Year Compound Growth</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="growthChart" aria-label="Investment growth chart" role="img"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="cta-content glass-panel-subtle">
+                <h2 id="cta-heading" class="cta-title">Start Making <span class="gradient-text">Smarter</span> Financial
+                    Decisions</h2>
+                <p class="cta-subtitle">Join thousands who have redefined how they think about spending. Every purchase
+                    re-evaluated through the lens of time and opportunity.</p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn btn-primary btn-lg">Get Started Free</a>
+                    <a href="#calculator" class="btn btn-ghost btn-lg">Try the Calculator</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" aria-label="WealthCompass">
+                    <div class="logo-icon">🧭</div>
+                    <span>WealthCompass</span>
+                </a>
+                <p>Redefining spending through the lens of time and financial intelligence.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <a href="#calculator">Calculator</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Concepts</h4>
+                    <a href="#">Time Value of Money</a>
+                    <a href="#">Opportunity Cost</a>
+                    <a href="#">Behavioral Finance</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 WealthCompass · Smart Wealth Compass · Built with purpose and precision.</p>
+            <p class="footer-designer">Design by <span class="designer-name">Eng. Alksaam Ghaleb</span></p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Log in to WealthCompass – Your smart financial compass that converts spending into time and reveals the true cost of every purchase.">
+    <title>Log In | WealthCompass</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-effects" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar" role="banner">
+        <a href="index.html" class="logo" aria-label="WealthCompass Home">
+            <div class="logo-icon">🧭</div>
+            <span>WealthCompass</span>
+        </a>
+    </header>
+
+    <!-- Login Card -->
+    <main class="login-page-wrapper" role="main">
+        <div class="login-card">
+
+            <div class="login-header">
+                <h1>Welcome <span class="gradient-text">Back</span></h1>
+                <p>Log in to access your personalized financial dashboard</p>
+            </div>
+
+            <!-- Social Login Buttons -->
+            <div class="social-row" role="group" aria-label="Social login options">
+                <button class="social-btn" id="googleBtn" aria-label="Continue with Google"
+                    onclick="handleSocialLogin()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                            fill="#4285F4" />
+                        <path
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                            fill="#34A853" />
+                        <path
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                            fill="#FBBC05" />
+                        <path
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                            fill="#EA4335" />
+                    </svg>
+                    Google
+                </button>
+
+                <button class="social-btn" id="facebookBtn" aria-label="Continue with Facebook"
+                    onclick="handleSocialLogin()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V15.39h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 3.39h-2.33v6.489C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z" />
+                    </svg>
+                    Facebook
+                </button>
+            </div>
+
+            <div class="divider">or continue with email</div>
+
+            <!-- Email/Password Form -->
+            <form id="loginForm" novalidate aria-label="Email login form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required
+                        aria-required="true">
+                    <span class="field-error hidden" id="emailError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required
+                        aria-required="true">
+                    <span class="field-error hidden" id="passwordError" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    <span id="loginBtnText">Log In</span>
+                    <div class="btn-loader hidden" id="loginLoader" aria-hidden="true"></div>
+                </button>
+
+                <div id="formFeedback" role="alert" aria-live="polite"
+                    style="display:none; margin-top:.75rem; font-size:.9rem; color:var(--accent-red); text-align:center; font-weight:500;">
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" id="signupLink">Create one free →</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /* ─── Login Page Script ─── */
+
+        function handleSocialLogin() {
+            localStorage.setItem('wc_logged_in', 'true');
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginLoader = document.getElementById('loginLoader');
+            const loginBtnText = document.getElementById('loginBtnText');
+            const formFeedback = document.getElementById('formFeedback');
+            const emailInput = document.getElementById('email');
+            const passInput = document.getElementById('password');
+
+            // Validate field inline
+            function validateEmail(val) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+            }
+
+            emailInput?.addEventListener('blur', () => {
+                const err = document.getElementById('emailError');
+                if (!validateEmail(emailInput.value) && emailInput.value.length > 0) {
+                    err.textContent = 'Please enter a valid email address.';
+                    err.classList.remove('hidden');
+                } else {
+                    err.classList.add('hidden');
+                }
+            });
+
+            passInput?.addEventListener('blur', () => {
+                const err = document.getElementById('passwordError');
+                if (passInput.value.length < 6 && passInput.value.length > 0) {
+                    err.textContent = 'Password must be at least 6 characters.';
+                    err.classList.remove('hidden');
+                } else {
+                    err.classList.add('hidden');
+                }
+            });
+
+            let isLoginMode = true;
+
+            form?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = emailInput.value.trim();
+                const password = passInput.value;
+
+                if (!validateEmail(email)) {
+                    showFeedback('Please enter a valid email address.', 'error');
+                    emailInput.focus();
+                    return;
+                }
+                if (password.length < 6) {
+                    showFeedback('Password must be at least 6 characters.', 'error');
+                    passInput.focus();
+                    return;
+                }
+
+                setLoading(true);
+                const endpoint = isLoginMode ? '/api/login' : '/api/register';
+
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        if (isLoginMode) {
+                            localStorage.setItem('wc_logged_in', 'true');
+                            showFeedback('Login successful! Redirecting...', 'success');
+                            setTimeout(() => { window.location.href = 'index.html'; }, 800);
+                        } else {
+                            showFeedback('Registration successful! Logging in...', 'success');
+                            setTimeout(() => {
+                                isLoginMode = true;
+                                loginBtnText.textContent = 'Log In';
+                                loginBtn.click(); // auto login
+                            }, 1000);
+                        }
+                    } else {
+                        showFeedback(data.error || 'Authentication failed', 'error');
+                        setLoading(false);
+                    }
+                } catch (err) {
+                    showFeedback('Network error. Trying again...', 'error');
+                    setLoading(false);
+                }
+            });
+
+            function setLoading(loading) {
+                loginBtn.disabled = loading;
+                loginBtnText.textContent = loading ? (isLoginMode ? 'Logging In...' : 'Registering...') : (isLoginMode ? 'Log In' : 'Sign Up');
+                loginLoader.classList.toggle('hidden', !loading);
+            }
+
+            function showFeedback(msg, type) {
+                formFeedback.style.display = 'block';
+                formFeedback.style.color = type === 'success' ? 'var(--accent-green)' : 'var(--accent-red)';
+                formFeedback.textContent = msg;
+            }
+
+            const headerTitle = document.querySelector('.login-header h1');
+            const headerDesc = document.querySelector('.login-header p');
+            const signupLink = document.getElementById('signupLink');
+            
+            signupLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                isLoginMode = !isLoginMode;
+                if (isLoginMode) {
+                    headerTitle.innerHTML = 'Welcome <span class="gradient-text">Back</span>';
+                    headerDesc.textContent = 'Log in to access your personalized financial dashboard';
+                    loginBtnText.textContent = 'Log In';
+                    signupLink.innerHTML = 'Create one free →';
+                } else {
+                    headerTitle.innerHTML = 'Create <span class="gradient-text">Account</span>';
+                    headerDesc.textContent = 'Sign up to build your secure financial profile';
+                    loginBtnText.textContent = 'Sign Up';
+                    signupLink.innerHTML = 'Log in instead →';
+                }
+                formFeedback.style.display = 'none';
+            });
+
+            // Forgot password
+            document.getElementById('forgotLink')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                showFeedback('Password reset coming soon! Use any credentials for demo.', 'success');
+            });
+        });
+    </script>
+
+    <style>
+        /* Login-specific additions */
+        .field-error {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--accent-red);
+            margin-top: 0.35rem;
+            font-weight: 500;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+    </style>
+</body>
+
+</html>
